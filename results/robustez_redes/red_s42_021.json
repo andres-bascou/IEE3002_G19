@@ -1,0 +1,96 @@
+{
+  "red": "red_s42_021",
+  "meta": {
+    "red": "red_s42_021",
+    "semilla": 42,
+    "k": 21,
+    "intentos": 75,
+    "parametros": {
+      "n_barras_min": 15,
+      "n_barras_max": 50,
+      "p_cadena_min": 0.5,
+      "p_cadena_max": 0.9,
+      "sigma_z": 0.25,
+      "sigma_carga": 0.3,
+      "v_min_base": 0.905
+    },
+    "referencia": "IEEE 33-bus (data/grid)",
+    "n_barras": 47,
+    "profundidad_max": 11,
+    "n_hojas": 13,
+    "n_ramales": 9,
+    "P_total_MW": 4.362135211671681,
+    "Q_total_MVAR": 2.7713682241177953,
+    "r_total_pu": 1.962348117531629,
+    "x_total_pu": 1.617353562502464,
+    "z_max_a_subestacion_pu": 0.5184406989456126,
+    "firma_topologia": "f971bbd7ef",
+    "n_lineas": 46,
+    "p_cadena": 0.5266097093407813,
+    "v_min_base_pu": 0.9058523901347618,
+    "carga_max_rama_pct": 84.35925819936466
+  },
+  "ajustes": {
+    "mes": 7,
+    "p_s_ref_pu": -0.46,
+    "n_candidatas_bess": 8,
+    "semilla_bess": 0,
+    "mip_gap": 0.0001,
+    "time_limit": 1800.0,
+    "bess_ventanas": true,
+    "threads": 6
+  },
+  "escenarios": {
+    "bess_50kW": {
+      "red": "red_s42_021",
+      "escenario": "bess_50kW",
+      "P_bess_MW": 0.05,
+      "n_barras": 47,
+      "bess_candidatas": [
+        5,
+        12,
+        15,
+        17,
+        37,
+        40,
+        43,
+        44
+      ],
+      "status": 2,
+      "tiempo_s": 635.7149999141693,
+      "tiempo_total_s": 635.9542074203491,
+      "n_binarias": 54,
+      "HC_cota_kW": 13892.124804873898,
+      "con_solucion": true,
+      "HC_kW": 13891.705353488122,
+      "mip_gap": 3.0194376795452606e-05,
+      "optima": true,
+      "sitios_pv_kW": {
+        "34": 7309.766006647958,
+        "37": 6581.939346840164
+      },
+      "bess": [
+        {
+          "bus": 40,
+          "P_MW": 0.04999999828359602,
+          "E_MWh": 0.09999999656719204
+        },
+        {
+          "bus": 43,
+          "P_MW": 0.04999999829015702,
+          "E_MWh": 0.09999999658031404
+        }
+      ],
+      "BESS_P_MW": 0.09999999657375304,
+      "BESS_E_MWh": 0.19999999314750608,
+      "perdidas_MWh": 9.568816853526476,
+      "brecha_cono_rel": 0.058166072480614325,
+      "conic_exact": false,
+      "bess_simultaneo_MW": 0.0,
+      "Vmax_pu": 1.0999999995104257,
+      "Vmin_pu": 0.9116663912171293,
+      "Imax_A": 266.4653658600024,
+      "export_max_kW": 4599.999998841346
+    }
+  }
+}
