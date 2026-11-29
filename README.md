@@ -19,6 +19,7 @@ El objetivo es maximizar la capacidad de alojamiento (*Hosting Capacity*, HC) de
 | **Etapa 1:** replicar el flujo AC del caso base con el modelo | ✅ **Completada:** coincide con pandapower a ~1e-11 p.u. |
 | **Etapa 2:** replicar la Tabla 1 de [4] (solo PV) | ✅ **Completada** con el modelo exacto: 9266 vs 9262 kW y 8554 vs 8546 kW, validados con pandapower |
 | **Etapa 3:** modelo multiperíodo con BESS y comparación | ✅ Corrida completa (P1–P4, 26–27 nov); faltan figuras e informe (ver §5, Entrega final) |
+| **Robustez frente a la red** (análisis adicional) | ✅ Completa: 25 redes aleatorias, sin BESS y con 2 × 50 kW, todas las instancias resueltas a óptimo (ver §5) |
 
 | Pregunta de investigación | Estado |
 |---|---|
@@ -38,14 +39,15 @@ El objetivo es maximizar la capacidad de alojamiento (*Hosting Capacity*, HC) de
 ├── data/
 │   ├── raw/                     Datos crudos: demandas CEN (.xlsx) y serie PV DHC_PV_MX1701.csv
 │   ├── grid/                    Red IEEE 33-bus en p.u. (ieee33_branches.csv, ieee33_nodes.csv)
+│   ├── grid_tests/              Redes aleatorias red_s<S>_<k>/ (nodes.csv, branches.csv, meta.json) e indice_s<S>.csv
 │   ├── demand/                  Perfiles de demanda normalizados (pico / media) y en MW
 │   └── pv_profiles/             Perfil solar alpha_t por mes y matriz anual
-├── preprocesamiento/            Scripts que generan data/ a partir de data/raw/
+├── preprocesamiento/            Scripts que generan data/ a partir de data/raw/ (y generacion_redes_aleatorias.py → data/grid_tests/)
 ├── verificacion/                Validaciones: red, perfiles, Etapa 1 (etapa1_caso_base.py),
 │                                Etapa 2 (etapa2_tabla1.py), exacto vs relajado (preliminar_tabla1.py)
 │                                y pruebas PRELIMINARES de 24 h con BESS (preliminar_24h_bess/)
 ├── modelo/                      misocp_hc_bess.py (modelo en Gurobi) y grafico_resultados.py
-├── experimentos/                Experimentos de las preguntas de investigación (preguntas 1 a 4)
+├── experimentos/                Experimentos de las preguntas de investigación (preguntas 1 a 4) y robustez_redes.py (robustez frente a la red)
 ├── presentacion/                graficos_avance.py: figuras de los avances para presentar
 ├── exploratorio/                Primera exploración de la instancia (ya no se usa)
 └── results/                     JSON de cada corrida y figures/ (figuras y dashboards)
@@ -89,6 +91,9 @@ python3.10 -m venv .venv
 | Entrega final, pregunta 3 | `.venv/bin/python experimentos/pregunta3_sensibilidad_entrega_final.py --parte sin_bess\|bess` (~45 min sin BESS) | `results/pregunta3_sensibilidad_entrega_final.json` |
 | Entrega final, pregunta 4 | `.venv/bin/python experimentos/pregunta4_relajacion_entrega_final.py` | `results/pregunta4_relajacion_entrega_final.json` |
 | Tabla 1 de [4] (PRELIMINAR) | `.venv/bin/python verificacion/preliminar_tabla1.py` | HC exacto vs relajado; `results/preliminar_tabla1.json` |
+| Generar redes aleatorias | `.venv/bin/python preprocesamiento/generacion_redes_aleatorias.py --n 25 --semilla 42 --n-barras-min 15 --n-barras-max 50 [--p-malla 0]` | `data/grid_tests/red_s42_<k>/` e `indice_s42.csv` |
+| Robustez frente a la red | `.venv/bin/python experimentos/robustez_redes.py [--escenarios sin_bess bess_50kW] [--redes 1 2 3] [--time-limit 900] [--workers 2]` (por instancia: mediana ~100 s sin BESS y ~350 s con 2 × 50 kW; reanudable) | `results/robustez_redes/<red>.json`, `robustez_redes_consolidado.json` y `results/figures/robustez_redes/` |
+| Rehacer estadísticos y figuras de robustez (sin Gurobi) | `.venv/bin/python experimentos/robustez_redes.py --solo-figuras` | `robustez_redes_consolidado.json` y figuras |
 | Pruebas de 24 h con BESS (PRELIMINAR) | Scripts en `verificacion/preliminar_24h_bess/` (ver su `README.md`) | `results/preliminar_24h_bess/*.jsonl` |
 | Modelo completo (PV + BESS, 24 h) | `.venv/bin/python modelo/misocp_hc_bess.py` | `results/hc_bess_results_m<mes>_<fecha>.json` |
 | Dashboard de una corrida | `.venv/bin/python modelo/grafico_resultados.py [results/<archivo>.json]` | HTML interactivos en `results/figures/` |
@@ -118,6 +123,12 @@ Todos los parámetros (límites, tamaños de PV/BESS, eficiencias, tolerancias) 
 - **PV:** perfil horario α_t de Calama, del [Explorador Solar](https://solar.minenergia.cl/fotovoltaico) (lat. −22.3296, lon. −68.9304, 2645 m s.n.m.).
   - Hay un perfil promedio para cada mes y una matriz anual.
   - Por defecto se usa julio, el mismo mes de la demanda.
+- **Redes aleatorias** (`preprocesamiento/generacion_redes_aleatorias.py` → `data/grid_tests/`): N redes reproducibles con una semilla S, tomando como ejemplo la IEEE 33-bus.
+  - Cada red sortea su número de barras y su forma, de alimentador largo a muy ramificada. No hay dos con la misma topología.
+  - Impedancias y cargas se remuestrean de la IEEE 33-bus con ruido lognormal (σ = 0.25 y 0.30). Se conservan el límite térmico, los tipos de cliente y los límites de tensión.
+  - `--p-malla` (por defecto 0.5) agrega líneas de enlace (`es_enlace = 1`), que el modelo deja abiertas. Con `--p-malla 0` todas las redes son radiales. Las 25 redes de la semilla 42 son radiales.
+  - Cada red se valida en el caso base a carga pico (tensión ≥ 0.905 p.u., corrientes ≤ I_max); si no cumple, se vuelve a sortear. La red `k` de la semilla `S` no depende de cuántas redes se pidan.
+  - Conjunto usado en los resultados: semilla 42, 25 redes de 19 a 50 barras (profundidad 8–14), generadas con `--n-barras-min 15 --n-barras-max 50`.  
 
 ### Modelo (`modelo/misocp_hc_bess.py`)
 Implementa la formulación del informe, con las decisiones del equipo para la Etapa 2 como valores por defecto de `HCConfig`:
@@ -395,6 +406,24 @@ Coincide a ±0.3 % con el barrido de arriba con la misma energía total, así qu
 - **La relajación sobreestima el HC en 13–29 % y sus soluciones no son físicamente factibles:** el PV relajado viola tensión, corriente y exportación en todas las horas de sol fuertes.
 - **El error es mayor con el límite de exportación**, porque el relajado "disipa" en pérdidas ficticias lo que no puede exportar. Es el mismo efecto de la Tabla 1 de [4] (+28 % y +36 %).
 
+### Robustez frente a la red ✅ (sin BESS y con 2 × 50 kW)
+
+`experimentos/robustez_redes.py` resuelve el problema exacto del proyecto (MIQCP, 24 h de julio, objetivo ΣP_PV, sin vertimiento, exportación ≤ 4.6 MW) en cada red de `data/grid_tests/`. Cada BESS es una pareja de unidades con τ = 2 h y η = 95 %, que solo pueden ir en 8 barras candidatas sorteadas por red (las mismas en todos los escenarios de esa red). El PV puede ir en cualquier barra, con factor de potencia unitario. Los BESS cargan solo en horas con sol y descargan en las demás, sin binarias μ.
+
+- **Qué se corrió:** 25 redes radiales de 19 a 50 barras, en dos escenarios: sin BESS y con 2 × 50 kW (el caso base del proyecto). El escenario sin BESS está en 22 redes y el de 2 × 50 kW en las 25; el incremento del HC se calcula con las 22 redes que tienen ambos. El script también admite 2 × 250 kW, 2 × 500 kW, 2 × 1 MW y 2 × 2 MW (`--escenarios`), que no se usaron en este análisis.
+- **Límite de tiempo:** 900 s en 22 redes y 1800 s en las otras 3. Todas las instancias llegaron a óptimo (brecha ≤ 1e-4), así que esa diferencia no afecta los resultados.
+
+| Escenario | Redes | HC medio [kW] | Mediana [kW] | Desv. est. [kW] | Incremento del HC (media; mediana; p10–p90) | Tiempo (mediana; p90) | Resueltas a óptimo |
+|---|---|---|---|---|---|---|---|
+| Sin BESS | 22 | 12 546 | 12 302 | 1 419 | – | 100 s; 235 s | 100 % |
+| 2 × 50 kW | 25 | 12 877 | 12 738 | 1 441 | +1.23 %; +1.25 %; +1.11 a +1.33 % (22 redes) | 355 s; 644 s | 100 % |
+
+- **El HC depende mucho de la red:** sin BESS va de 10.3 a 15.0 MW entre redes (coeficiente de variación de 11 %). Crece con el tamaño de la red: la correlación entre el HC y el número de barras es 0.91.
+- **El efecto del BESS de 50 kW es pequeño y estable:** de +1.00 a +1.49 % en las 22 redes con ambos casos, con una mediana de +1.25 %. Es coherente con lo que se obtuvo en la IEEE 33-bus (+1.1–1.4 %, pregunta 1), así que la conclusión no depende de la red.
+- **Cómo comparar:** las medias de las filas no son comparables entre sí, porque tienen 22 y 25 redes. Para el efecto del BESS usa el incremento, que se calcula por red.
+- **Costo computacional:** agregar el BESS multiplica el tiempo por unos 3.5 (mediana de 100 a 355 s).
+- Figuras: `results/figures/robustez_redes/` (`01_hosting_capacity`, `02_incremento_hc`, `03_tiempo_resolucion`, `04_instancias_resueltas`, `05_resumen_robustez`; PNG y PDF).
+
 ### Hallazgos de la revisión del modelo (motivaron las decisiones de la Etapa 2)
 
 Se revisó la formulación contra [4], [6] y [7], y se probó numéricamente. Las ecuaciones de red (2)–(12) son correctas. Los problemas aparecen cuando se agrega PV:
@@ -486,6 +515,11 @@ Se generan con `.venv/bin/python presentacion/graficos_avance.py` (~7 s) en `res
 - [ ] Figuras de resultados de las preguntas 1–4 para el informe y la presentación (p.ej. HC vs tamaño de BESS; las de despacho y tensiones están arriba).
 - [ ] Informe final como artículo científico: ≤ 8 páginas, doble columna IEEE (enunciado, Sec. 3.3).
 - [ ] Presentación (≤ 12 min, todos los integrantes): diapositivas en PDF y video, en la carpeta compartida.
+
+**Robustez frente a la red**
+- [x] Generador de redes aleatorias (`preprocesamiento/generacion_redes_aleatorias.py`) y 25 redes de la semilla 42 en `data/grid_tests/`.
+- [x] `experimentos/robustez_redes.py`: análisis completo sin BESS y con 2 × 50 kW, todas las instancias a óptimo (resultados en §5).
+- [ ] Incluir las figuras de `results/figures/robustez_redes/` en el informe y la presentación.
 
 **Informe**
 - [x] Reflejar las decisiones de la Etapa 2: modelo exacto (MIQCP), objetivo ΣP_PV, sin vertimiento y V 0.9–1.1 p.u.
