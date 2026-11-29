@@ -48,19 +48,19 @@
   },
   "estadisticos": {
     "sin_bess": {
-      "n_instancias": 22,
+      "n_instancias": 25,
       "HC_kW": {
-        "n": 22,
-        "media": 12545.532279147796,
-        "mediana": 12301.904382211325,
-        "desv_std": 1419.0075007833914
+        "n": 25,
+        "media": 12722.877912373759,
+        "mediana": 12588.228439589036,
+        "desv_std": 1434.1485527243135
       },
       "incremento_HC_pct": null,
       "incremento_HC_pct_solo_optimas": null,
       "tiempo_s": {
-        "n": 22,
-        "mediana": 100.45200002193451,
-        "p90": 234.70280003547677
+        "n": 25,
+        "mediana": 124.95000004768372,
+        "p90": 267.40260009765626
       },
       "instancias_resueltas_pct": 100.0,
       "instancias_con_solucion_pct": 100.0
@@ -74,23 +74,53 @@
         "desv_std": 1440.5070812289114
       },
       "incremento_HC_pct": {
-        "n": 22,
-        "media": 1.2264762334875046,
-        "mediana": 1.2515095975118573,
-        "p10": 1.1099602318632318,
-        "p90": 1.3293644966365425
+        "n": 25,
+        "media": 1.2242793569262351,
+        "mediana": 1.2387696164775086,
+        "p10": 1.1119142975103369,
+        "p90": 1.3289587853782203
       },
       "incremento_HC_pct_solo_optimas": {
-        "n": 22,
-        "media": 1.2264762334875046,
-        "mediana": 1.2515095975118573,
-        "p10": 1.1099602318632318,
-        "p90": 1.3293644966365425
+        "n": 25,
+        "media": 1.2242793569262351,
+        "mediana": 1.2387696164775086,
+        "p10": 1.1119142975103369,
+        "p90": 1.3289587853782203
       },
       "tiempo_s": {
         "n": 25,
         "mediana": 354.65499997138977,
         "p90": 644.252399969101
+      },
+      "instancias_resueltas_pct": 100.0,
+      "instancias_con_solucion_pct": 100.0
+    },
+    "bess_250kW": {
+      "n_instancias": 1,
+      "HC_kW": {
+        "n": 1,
+        "media": 12007.219126555234,
+        "mediana": 12007.219126555234,
+        "desv_std": 0.0
+      },
+      "incremento_HC_pct": {
+        "n": 1,
+        "media": 5.700451966129116,
+        "mediana": 5.700451966129116,
+        "p10": 5.700451966129116,
+        "p90": 5.700451966129116
+      },
+      "incremento_HC_pct_solo_optimas": {
+        "n": 1,
+        "media": 5.700451966129116,
+        "mediana": 5.700451966129116,
+        "p10": 5.700451966129116,
+        "p90": 5.700451966129116
+      },
+      "tiempo_s": {
+        "n": 1,
+        "mediana": 224.1139998435974,
+        "p90": 224.1139998435974
       },
       "instancias_resueltas_pct": 100.0,
       "instancias_con_solucion_pct": 100.0
@@ -160,6 +190,22 @@
       "incremento_pct": 1.2742227101,
       "base_optima": true,
       "incremento_pct_optimas": 1.2742227101
+    },
+    {
+      "red": "red_s42_002",
+      "escenario": "bess_250kW",
+      "n_barras": 22,
+      "con_solucion": true,
+      "optima": true,
+      "status": 2,
+      "HC_kW": 12007.2191265552,
+      "HC_cota_kW": 12008.2126363658,
+      "mip_gap": 8.27427e-05,
+      "tiempo_s": 224.1139998436,
+      "HC_base_kW": 11359.6667783434,
+      "incremento_pct": 5.7004519661,
+      "base_optima": true,
+      "incremento_pct_optimas": 5.7004519661
     },
     {
       "red": "red_s42_003",
@@ -524,9 +570,25 @@
       "HC_cota_kW": 15119.3194300765,
       "mip_gap": 1.03866e-05,
       "tiempo_s": 1090.8210000992,
-      "HC_base_kW": null,
+      "HC_base_kW": 14940.7141724372,
+      "incremento_pct": 1.1943754385,
+      "base_optima": true,
+      "incremento_pct_optimas": 1.1943754385
+    },
+    {
+      "red": "red_s42_014",
+      "escenario": "sin_bess",
+      "n_barras": 50,
+      "con_solucion": true,
+      "optima": true,
+      "status": 2,
+      "HC_kW": 14940.7141724372,
+      "HC_cota_kW": 14940.7718514978,
+      "mip_gap": 3.8606e-06,
+      "tiempo_s": 775.2190001011,
+      "HC_base_kW": 14940.7141724372,
       "incremento_pct": null,
-      "base_optima": false,
+      "base_optima": true,
       "incremento_pct_optimas": null
     },
     {
@@ -540,9 +602,25 @@
       "HC_cota_kW": 13567.6972772434,
       "mip_gap": 1.20283e-05,
       "tiempo_s": 990.4849998951,
-      "HC_base_kW": null,
+      "HC_base_kW": 13407.7986997949,
+      "incremento_pct": 1.1913617314,
+      "base_optima": true,
+      "incremento_pct_optimas": 1.1913617314
+    },
+    {
+      "red": "red_s42_015",
+      "escenario": "sin_bess",
+      "n_barras": 42,
+      "con_solucion": true,
+      "optima": true,
+      "status": 2,
+      "HC_kW": 13407.7986997949,
+      "HC_cota_kW": 13407.7986995201,
+      "mip_gap": 0.0,
+      "tiempo_s": 269.2750000954,
+      "HC_base_kW": 13407.7986997949,
       "incremento_pct": null,
-      "base_optima": false,
+      "base_optima": true,
       "incremento_pct_optimas": null
     },
     {
@@ -716,9 +794,25 @@
       "HC_cota_kW": 13892.1248048739,
       "mip_gap": 3.01944e-05,
       "tiempo_s": 635.7149999142,
-      "HC_base_kW": null,
+      "HC_base_kW": 13721.7247958603,
+      "incremento_pct": 1.2387696165,
+      "base_optima": true,
+      "incremento_pct_optimas": 1.2387696165
+    },
+    {
+      "red": "red_s42_021",
+      "escenario": "sin_bess",
+      "n_barras": 47,
+      "con_solucion": true,
+      "optima": true,
+      "status": 2,
+      "HC_kW": 13721.7247958603,
+      "HC_cota_kW": 13721.7664612241,
+      "mip_gap": 3.0365e-06,
+      "tiempo_s": 631.0180001259,
+      "HC_base_kW": 13721.7247958603,
       "incremento_pct": null,
-      "base_optima": false,
+      "base_optima": true,
       "incremento_pct_optimas": null
     },
     {
