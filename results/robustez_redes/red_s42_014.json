@@ -93,6 +93,38 @@
       "Vmin_pu": 0.9185614192341426,
       "Imax_A": 299.9999992806865,
       "export_max_kW": 4599.999998807068
+    },
+    "sin_bess": {
+      "red": "red_s42_014",
+      "escenario": "sin_bess",
+      "P_bess_MW": 0.0,
+      "n_barras": 50,
+      "bess_candidatas": [],
+      "status": 2,
+      "tiempo_s": 775.2190001010895,
+      "tiempo_total_s": 776.900622844696,
+      "n_binarias": 49,
+      "HC_cota_kW": 14940.77185149777,
+      "con_solucion": true,
+      "HC_kW": 14940.714172437241,
+      "mip_gap": 3.8605528412475965e-06,
+      "optima": true,
+      "sitios_pv_kW": {
+        "27": 9049.412816114878,
+        "28": 1039.741788125273,
+        "42": 4851.553480523037
+      },
+      "bess": [],
+      "BESS_P_MW": 0.0,
+      "BESS_E_MWh": 0.0,
+      "perdidas_MWh": 9.234423959169774,
+      "brecha_cono_rel": 0.01107683505646158,
+      "conic_exact": false,
+      "bess_simultaneo_MW": 0.0,
+      "Vmax_pu": 1.0999999937931353,
+      "Vmin_pu": 0.9179405901081934,
+      "Imax_A": 296.1078880625506,
+      "export_max_kW": 4599.999993426605
     }
   }
 }
